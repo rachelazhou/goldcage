@@ -42,7 +42,8 @@ RUN set -eux; \
         fonts-noto-cjk fonts-noto-color-emoji \
         fcitx5 fcitx5-chinese-addons fcitx5-frontend-gtk3 fcitx5-frontend-gtk4 \
         fcitx5-frontend-qt5 fcitx5-config-qt im-config \
-        gnome-keyring libsecret-1-0 libsecret-tools dbus-x11 xfce4-terminal; \
+        gnome-keyring libsecret-1-0 libsecret-tools dbus-x11 xfce4-terminal \
+        librsvg2-common; \
     \
     # --- 固定时区、地区与语言为美国洛杉矶 (America/Los_Angeles / en_US.UTF-8) ---
     ln -snf /usr/share/zoneinfo/America/Los_Angeles /etc/localtime; \
@@ -95,10 +96,9 @@ COPY root/ /
 RUN find /custom-cont-init.d /usr/local/bin /defaults/startwm.sh -type f \
         -exec sed -i 's/\r$//' {} + -exec chmod 755 {} +
 
-# 网页客户端的两份副本（40-notice 启动时选用其中一份）：
-# - web-fixed：在页面最前面固定像素密度，浏览器拖到不同显示器上时，远程桌面的分辨率和界面大小保持不变
-# - web-notice：web-fixed 再加上顶部署名条（GoldCage · jidouqie · 抖音「吉豆茄」），作者模式之外使用
-# 交互式终端的署名：bash.bashrc 读取 /etc/profile.d/zz-notice.sh（启用时才存在）
+# 网页客户端默认使用 web-fixed：在页面最前面固定像素密度，浏览器拖到不同显示器上时，远程桌面的分辨率和界面大小保持不变。
+# web-notice 仍会生成，保留 notice/ 素材；40-notice 运行时不再选用它。
+# 交互式终端的署名：bash.bashrc 读取 /etc/profile.d/zz-notice.sh（默认不会创建该文件）
 RUN set -eux; \
     cp -a /usr/share/selkies/web /usr/share/selkies/web-fixed; \
     perl -0pi -e 'BEGIN { local $/; open my $f, "<", "/usr/local/share/notice/dpr-snippet.html" or die; $s = <$f> } s#<head>#<head>$s#' \

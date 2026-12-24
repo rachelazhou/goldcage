@@ -285,8 +285,6 @@ Windows 脚本暂时只管理默认实例，多开请用上面的命令行方式
 
 Copyright © 2026 [jidouqie](https://github.com/jidouqie)。作者 jidouqie，欢迎抖音关注「吉豆茄」。
 
-镜像里多处写有署名声明（桌面壁纸、桌面说明文件、终端提示、网页客户端顶部、脚本输出）。二次分发时请保留署名。
-
 本项目自己的代码、脚本、配置和文档，按 **[PolyForm Noncommercial License 1.0.0](LICENSE)** 授权（SPDX：`PolyForm-Noncommercial-1.0.0`）。这是"源码公开、禁止商用"的许可证，不属于 OSI 定义的开源许可证。
 
 **允许（免费）：**

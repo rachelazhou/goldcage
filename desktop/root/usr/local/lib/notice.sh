@@ -1,9 +1,6 @@
-# 署名声明的显示开关（被 40-notice、box-check、box-update 引用）。
-# GoldCage 由 jidouqie 免费提供（抖音「吉豆茄」）。
-# 作者自用：env 文件里 LICENSE_KEY 的 SHA-256 等于下面的值时不显示署名。其他人请保留署名。
-NOTICE_OWNER_SHA256=2f1792f6f93acdbae1c68d219296b179a6f3851d2bb3b49c6e14f055606a66d7
+# 桌面署名默认关闭。notice_print 仍可读 notice.txt，默认路径不再调用。
+# LICENSE_KEY 不再控制桌面署名；宿主机快捷方式仍单独使用它。
 notice_hidden() {
-  local k="${LICENSE_KEY:-$(cat /run/s6/container_environment/LICENSE_KEY 2>/dev/null)}"
-  [ -n "$k" ] && [ "$(printf %s "$k" | sha256sum | cut -d' ' -f1)" = "$NOTICE_OWNER_SHA256" ]
+  return 0
 }
 notice_print() { echo; cat /usr/local/share/notice/notice.txt; }
